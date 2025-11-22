@@ -42,3 +42,173 @@ h1, h2, h3, h4, h5, h6 {
   isolation: isolate;
 }
 /* CSS RESET */
+
+/* dialog and form style */
+::backdrop {
+  background-color: RGB(0, 0, 0, 0.8);
+  opacity: 0.75;
+}
+
+dialog {
+  margin: auto;
+  border-radius: 12px;
+  padding: 1.5rem;
+  background-color: rgb(255, 255, 255, 0.8);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+input, select {
+  margin-bottom: 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #E5E7EB;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  padding-left: 0.5rem;
+}
+
+.task_card input {
+  margin: 0;
+  padding: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+select {
+  padding: 0.3rem;
+}
+
+.input-title {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #464646; 
+}
+
+form>h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+button[type="submit"] {
+  margin: 1rem 0 0 0;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border:1px solid blue;
+  box-shadow: 0 4px 8px -2px rgba(0, 0, 0, 0.2);
+}
+/* dialog and form style */
+
+#container {
+  display: grid;
+  min-height: 100vh;
+  grid-template: 1fr 10fr / 1fr 5fr;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+#header {
+  box-shadow: 0 4px 8px -2px rgba(0, 0, 0, 0.2);
+  position: relative;
+  grid-area: 1 / 2 / 2 / 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+}
+
+#sidebar {
+  background-color: #1992d4;
+  grid-area: 1 / 1 / 3 / 2;
+  box-shadow: 8px 0px 8px -2px rgba(0, 0, 0, 0.2);
+  position: relative;
+  padding: 2rem;
+}
+
+#content {
+  background-color: #e2e8f0;
+  padding: 4rem;
+}
+
+#sidebar>div:first-child {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.project_card {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  font-weight: bold;
+  text-align: center;
+  background-color: white;
+  margin: 1.5rem 0;
+  border-radius: 10px;
+  box-shadow: 1px 5px 8px -2px rgba(0, 0, 0, 0.2);
+}
+
+#content>div:first-child {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.task_card {
+  display: flex;
+  justify-content: space-between;
+  background-color: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  gap: 1rem;
+  box-shadow: 1px 5px 8px -2px rgba(0, 0, 0, 0.2);
+}
+
+.task_card div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.due_date {
+  text-wrap: nowrap;
+}
+
+.high_priority {
+  border-left: 8px solid #ff0000;
+}
+
+.medium_priority {
+  border-left: 8px solid #ffa700;
+}
+
+.low_priority {
+  border-left: 8px solid #fff600;
+}
+
+button {
+    height: 2.2rem;
+    width: 6rem;
+    border-radius: 10px;
+    border: 0;
+    box-shadow: 1px 5px 8px -2px rgba(0, 0, 0, 0.2);
+    background-color: #1992d4;
+    color: white;
+    font-weight: bold;
+    place-self: center;
+}
+
+#add_project {
+  background-color: white;
+  color: black;
+} 

@@ -3,8 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Template</title>
+    <title>To do list</title>
 </head>
 <body>
+    <div id="container">
+        <div id="header"><h1>To Do List</h1></div>
+        <div id="sidebar">
+            <div>
+                <h2>Projects</h2>
+                <button id="add_project">Add</button>
+            </div>
+            <nav>
+                <ul id="projects">
+                    <li>
+                        <div data-id="default" class="project_card">
+                            <h3>Default</h3>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div id="content">
+            <div>
+                <h2>Tasks</h2>
+                <button id="add_task">Add</button>
+            </div>
+            <nav>
+                <ul id="tasks">
+                    <li>
+                        <div class="task_card high_priority">
+                            <div>
+                                <h3>Title</h3>
+                            </div>
+                            <div>
+                                <p>This is a placeholder task that is going to disappear once you add a real task to the project</p>
+                            </div>
+                            <div>
+                                <p class="due_date">18-10-2025</p>
+                                <button>Edit</button>
+                                <button>Delete</button>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="task_card low_priority">
+                            <div>
+                                <h3>Test 2</h3>
+                            </div>
+                            <div>
+                                <p>Same thing</p>
+                            </div>
+                            <div>
+                                <p class="due_date">23-11-2025</p>
+                                <button>Edit</button>
+                                <button>Delete</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <dialog id="add_task_dialog">
+            <form action="" id="add_task_form">
+                <h2>Add a task to the current project:</h2>
+                <label for="add_title">
+                    <span class="input-title">TITLE</span>
+                </label>
+                <input type="text" name="title" id="add_title" required>
+                <label for="add_description">
+                    <span class="input-title">DESCRIPTION</span>
+                </label>
+                <input type="text" name="description" id="add_description" required>
+                <label for="add_duedate">
+                    <span class="input-title">DUE DATE</span>
+                </label>
+                <input type="date" name="duedate" id="add_duedate" required>
+                <label for="add_priority">
+                    <span class="input-title">PRIORITY</span>
+                </label>
+                <select id="add_priority" name="priority">
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+                <button type="submit">Add</button>
+            </form>
+        </dialog>
+        <dialog id="edit_task_dialog">
+            <form action="" id="edit_task_form">
+                <h2>Edit the selected task:</h2>
+                <label for="edit_title">
+                    <span class="input-title">TITLE</span>
+                </label>
+                <input type="text" name="title" id="edit_title" required>
+                <label for="edit_description">
+                    <span class="input-title">DESCRIPTION</span>
+                </label>
+                <input type="text" name="description" id="edit_description" required>
+                <label for="edit_duedate">
+                    <span class="input-title">DUE DATE</span>
+                </label>
+                <input type="date" name="duedate" id="edit_duedate" required>
+                <label for="edit_priority">
+                    <span class="input-title">PRIORITY</span>
+                </label>
+                <select id="edit_priority" name="priority">
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+                <button type="submit">Edit</button>
+            </form>
+        </dialog>
+    </div>
 </body>
 </html>
