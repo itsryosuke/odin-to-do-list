@@ -51,7 +51,20 @@ function appController() {
 
     const getProjects = () => projects;
 
-    return {addProject, addTask, getProjects, editTask, deleteTask, deleteProject};
+    const saveToStorage = () => {
+        localStorage.setItem("projects", JSON.stringify(projects));
+    }
+
+    const retrieveFromStorage = () => {
+        let parsedProjects = JSON.parse(localStorage.getItem("projects"));
+        if (parsedProjects === null) {return}
+        projects.length = 0;
+        parsedProjects.forEach((project) => {
+            projects.push(project);
+        });
+    }
+
+    return {addProject, addTask, getProjects, editTask, deleteTask, deleteProject, saveToStorage, retrieveFromStorage};
 }
 
 function screenController() {
@@ -65,7 +78,9 @@ function screenController() {
 
     addProjectButton.addEventListener("click", () => {
         let projectTitle = prompt("Enter a title for your new project (1-2 words)", "Project");
+        if (projectTitle === null) {return}
         app.addProject(projectTitle);
+        app.saveToStorage();
         renderProjects();
     });
 
@@ -83,6 +98,7 @@ function screenController() {
         let taskDueDate = dueDateInputAdd.value;
         let taskPriority = priorityInputAdd.value;
         app.addTask(taskTitle, taskDescription, taskDueDate, taskPriority, currentProjectID);
+        app.saveToStorage();
     }
 
     addTaskForm.addEventListener("submit", (event) => {
@@ -214,6 +230,7 @@ function screenController() {
         let taskDueDate = dueDateInputEdit.value;
         let taskPriority = priorityInputEdit.value;
         app.editTask(taskTitle, taskDescription, taskDueDate, taskPriority, currentTaskID, currentProjectID);
+        app.saveToStorage();
     }
 
     editTaskForm.addEventListener("submit", (event) => {
@@ -225,15 +242,25 @@ function screenController() {
 
     function deleteTaskAndRender() {
         app.deleteTask(currentTaskID, currentProjectID);
+        app.saveToStorage();
         renderTasks();
     }
 
     function deleteProjectAndRenderDefault() {
         app.deleteProject(currentProjectID);
+        app.saveToStorage();
         renderProjects();
         currentProjectID = "default";
         renderTasks();
     }
+
+    function initApp() {
+        app.retrieveFromStorage();
+        renderProjects();
+        renderTasks();
+    }
+
+    initApp();
 
 }
 
